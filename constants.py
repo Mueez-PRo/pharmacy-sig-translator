@@ -1,0 +1,132 @@
+# ==============================================================================
+# MASTER PHARMACY SIG TRANSLATION DATASET
+# ==============================================================================
+
+SIG_CODES = {
+    # --- ROUTES OF ADMINISTRATION ---
+    "po": "by mouth",
+    "sl": "under the tongue",
+    "ng": "via nasogastric tube",
+    "pr": "rectally",
+    "pv": "vaginally",
+    "top": "topically",
+    "sq": "subcutaneously",
+    "sc": "subcutaneously",
+    "subq": "subcutaneously",
+    "im": "intramuscularly",
+    "iv": "intravenously",
+    "ivp": "intravenous push",
+    "ivpb": "intravenous piggyback",
+    "in": "intranasally",
+    "inh": "inhale by mouth",
+    "ien": "in each nostril",
+    "od": "in the right eye",
+    "os": "in the left eye",
+    "ou": "in both eyes",
+    "ad": "in the right ear",
+    "as": "in the left ear",
+    "au": "in both ears",
+    "per": "by or through",
+    "pero": "by mouth",
+
+    # --- DOSAGE FORMS ---
+    "tab": "tablet",
+    "tabs": "tablets",
+    "cap": "capsule",
+    "caps": "capsules",
+    "odt": "orally disintegrating tablet",
+    "gtt": "drop",
+    "gtts": "drops",
+    "soln": "solution",
+    "susp": "suspension",
+    "elix": "elixir",
+    "syr": "syrup",
+    "ung": "ointment",
+    "creme": "cream",
+    "crm": "cream",
+    "supp": "suppository",
+    "apl": "applicatorful",
+    "amp": "ampoule",
+    "pkt": "packet",
+    "lot": "lotion",
+    "aer": "aerosol",
+    "pdr": "powder",
+
+    # --- TIMING AND FREQUENCIES ---
+    "qd": "daily",
+    "qday": "daily",
+    "bid": "twice daily",
+    "tid": "three times daily",
+    "qid": "four times daily",
+    "qod": "every other day",
+    "qam": "every morning",
+    "qpm": "every evening",
+    "qw": "every week",
+    "qweek": "every week",
+    "qmo": "every month",
+    "hs": "at bedtime",
+    "qhs": "at bedtime",
+    "ac": "before meals",
+    "pc": "after meals",
+    "prn": "as needed",
+    "stat": "immediately",
+    "atc": "around the clock",
+    "alt h": "every other hour",
+    "ad lib": "as desired",
+
+    # --- NUMERICAL & QUANTITY CODES ---
+    "ss": "one-half",
+    "i": "1",
+    "ii": "2",
+    "iii": "3",
+    "iv_num": "4", 
+    "tsp": "teaspoonful (5 ml)",
+    "tbsp": "tablespoonful (15 ml)",
+    "oz": "ounce",
+    "qs": "quantity sufficient",
+    "g": "grams",
+    "mg": "milligrams",
+    "ml": "milliliters",
+
+    # --- MISCELLANEOUS / PHARMACY DESCRIPTIVES ---
+    "c": "with",
+    "s": "without",
+    "ud": "as directed",
+    "tad": "take as directed",
+    "aaa": "apply to affected area",
+    "sob": "shortness of breath",
+    "pnv": "prenatal vitamins",
+    "bc": "birth control",
+    "apap": "acetaminophen",
+    "asa": "aspirin",
+    "swr": "shake well and refrigerate",
+    "swb": "shake well before using",
+    "npo": "nothing by mouth",
+    "daw": "dispense as written",
+    "dc": "discontinue",
+
+    # --- CLINICAL CONDITIONS (FOR PRN REASONS) ---
+    "fever": "for fever",
+    "pain": "for pain",
+    "ha": "for headache",
+    "bp": "for blood pressure",
+    "cough": "for cough",
+    "n/v": "for nausea or vomiting",
+    "nv": "for nausea or vomiting",
+    "sob_reason": "for shortness of breath",
+
+    # --- BUNDLED REGIMENS / PRE-PACKS / "SMARTSIGS" ---
+    "zpak": "take 2 tablets by mouth on day 1, then 1 tablet daily from day 2 to day 5",
+    "z-pak": "take 2 tablets by mouth on day 1, then 1 tablet daily from day 2 to day 5",
+    "medrol": "take by mouth daily as directed on the inside of the dose package",
+    "dosepack": "take by mouth daily as directed on the dose packaging",
+    "nitro": "dissolve 1 tablet under the tongue every 5 minutes as needed for chest pain (do not exceed 3 doses in 15 minutes)",
+    "diflucan": "take 1 tablet by mouth as a one-time single dose",
+    "fos70": "take 1 tablet by mouth once a week in the morning with a full glass of water, remaining upright for 30 minutes",
+}
+
+# --- PROGRAMMATIC HOURLY GENERATOR ---
+# Generates loops q1h through q24h without cluttering the dictionary literal manually
+for h in range(1, 25):
+    SIG_CODES[f"q{h}h"] = f"every {h} hour" if h == 1 else f"every {h} hours"
+    SIG_CODES[f"q{h}°"] = f"every {h} hour" if h == 1 else f"every {h} hours"
